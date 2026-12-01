@@ -15,6 +15,7 @@ import EditUserInfo from '../../src/Pages/UserManager/EditUserInfo';
 import URLShortenerPage from '../../src/Pages/URLShortener/URLShortener';
 import sendUnsubscribeEmail from '../../src/Pages/Profile/admin/SendUnsubscribeEmail';
 import NotFoundPage from '../../src/Pages/NotFoundPage/NotFoundPage';
+import DoorCodes from '../../src/Pages/DoorCodes/DoorCodes';
 
 import { membershipState } from '../../src/Enums';
 import { MemoryRouter } from 'react-router-dom';
@@ -143,11 +144,31 @@ describe('<Routing /> with <PrivateRoute />', () => {
       }
     );
     it(
+      'Should render a <DoorCodes /> component with the /door-codes ' +
+      'endpoint',
+      () => {
+        const wrapper = getComponentFromRoute('/door-codes');
+        expect(wrapper.find(DoorCodes)).to.have.lengthOf(1);
+      }
+    );
+    it(
       'Should render a <NotFoundPage /> component with an invalid ' +
       'endpoint',
       () => {
         const wrapper = getComponentFromRoute('/not-real');
         expect(wrapper.find(NotFoundPage)).to.have.lengthOf(1);
+      }
+    );
+  });
+
+  describe('Restricts admin-only pages from officers', () => {
+    const officerUser = { accessLevel: membershipState.OFFICER };
+    it(
+      'Should redirect an officer to <Home /> from the /door-codes endpoint',
+      () => {
+        const wrapper = getComponentFromRoute('/door-codes', adminAppProps, officerUser);
+        expect(wrapper.find(DoorCodes)).to.have.lengthOf(0);
+        expect(wrapper.find(Home)).to.have.lengthOf(1);
       }
     );
   });

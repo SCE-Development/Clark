@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState, useCallback, useMemo } from 'react';
 import './SearchModal.css';
-import { officerOrAdminRoutes, signedOutRoutes, memberRoutes, notAuthenticatedRoutes } from '../../Routes';
+import { officerOrAdminRoutes, signedOutRoutes, memberRoutes, notAuthenticatedRoutes, allowedIf } from '../../Routes';
 import { membershipState } from '../../Enums';
 import { useSCE } from '../context/SceContext';
 import { searchUsersAndCleezyUrls } from '../../APIFunctions/ShortcutSearch';
@@ -32,7 +32,8 @@ export default function SearchModal() {
       ];
     if (user?.accessLevel >= membershipState.OFFICER)
       return [
-        ...officerOrAdminRoutes.filter(r => !r.hideFromShortcutSuggestions),
+        ...officerOrAdminRoutes.filter(r => !r.hideFromShortcutSuggestions
+          && (r.allowedIf !== allowedIf.ADMIN || user.accessLevel >= membershipState.ADMIN)),
         ...filteredSignedOutRoutes
       ];
     if (!authenticated)

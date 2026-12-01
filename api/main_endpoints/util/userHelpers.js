@@ -253,8 +253,30 @@ function expireMembershipIfLapsed(user) {
   return true;
 }
 
+/**
+ * Set the door code for the user with the given email.
+ * @param {String} email - The email of the user to update
+ * @param {String} doorCode - The door code to assign
+ * @returns {Object|null} the updated user, or null if no user has that email
+ * or the update failed
+ */
+async function updateDoorCode(email, doorCode) {
+  try {
+    const user = await User.findOneAndUpdate(
+      { email: email.trim().toLowerCase() },
+      { doorCode },
+      { new: true },
+    );
+    return user || null;
+  } catch (error) {
+    logger.error('Error updating door code:', error);
+    return null;
+  }
+}
+
 module.exports = {
   registerUser,
+  updateDoorCode,
   getMemberExpirationDate,
   expireMembershipIfLapsed,
   testPasswordStrength,

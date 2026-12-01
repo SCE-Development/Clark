@@ -44,6 +44,7 @@ const AuditLogCard = ({ log, index }) => {
     ADD_CARD: 'verified a new Office Access Card',
     DELETE_CARD: 'deleted an Office Access Card',
     EDIT_CARD: 'edited an Office Access Card',
+    ASSIGN_DOOR_CODE: 'assigned a door code',
     UPDATE_USER: 'updated user information',
     EMAIL_SENT: 'verification email sent',
     VERIFY_EMAIL: 'verified email',
