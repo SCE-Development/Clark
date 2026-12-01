@@ -113,8 +113,8 @@ describe('DoorCode', () => {
     it('Should return 200 with the codes from DCD', async () => {
       setTokenStatus(true, ADMIN_TOKEN);
       const codes = [
-        { code: VALID_CODE, use_count: 1 },
-        { code: '765-4321', use_count: 0 },
+        { code: VALID_CODE, useCount: 1 },
+        { code: '765-4321', useCount: 0 },
       ];
       getAllDoorCodesStub.resolves(codes);
       const result = await test.sendGetRequestWithToken(token, CODES_API_PATH);
@@ -207,3 +207,4 @@ describe('DoorCode', () => {
     });
   });
 });
+x
