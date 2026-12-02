@@ -15,6 +15,7 @@ export default function PrivateRoute({
   const PERMISSION_LOOKUP_TABLE = {
     [allowedIf.MEMBER]: user?.accessLevel >= membershipState.MEMBER,
     [allowedIf.OFFICER_OR_ADMIN]: user?.accessLevel >= membershipState.OFFICER,
+    [allowedIf.ADMIN]: user?.accessLevel >= membershipState.ADMIN,
     [allowedIf.AUTHENTICATED]: !!authenticated,
     [allowedIf.UNAUTHENTICATED]: !authenticated,
   };

@@ -37,7 +37,8 @@ export default function AuditLogPage() {
     'VERIFY_CARD',
     'ADD_CARD',
     'DELETE_CARD',
-    'EDIT_CARD'
+    'EDIT_CARD',
+    'ASSIGN_DOOR_CODE'
   ];
 
   const getAuditLogsFromDB = async () => {

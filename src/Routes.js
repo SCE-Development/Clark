@@ -25,6 +25,7 @@ import EventRegistration from './Pages/Events/EventsRegistration.js';
 import EditEventPage from './Pages/Events/EditEventPage.js';
 import EventAttendeesDashboard from './Pages/Events/EventAttendeesDashboard.js';
 import CashPaymentsPage from './Pages/CashPayments/CashPayments.js';
+import DoorCodesPage from './Pages/DoorCodes/DoorCodes.js';
 
 // Declare an enum for permission check
 export const allowedIf = {
@@ -32,6 +33,7 @@ export const allowedIf = {
   AUTHENTICATED: 'AUTHENTICATED',
   MEMBER: 'MEMBER',
   OFFICER_OR_ADMIN: 'OFFICER_OR_ADMIN',
+  ADMIN: 'ADMIN',
 };
 
 export const notAuthenticatedRoutes = [
@@ -212,6 +214,14 @@ export const officerOrAdminRoutes = [
     path: '/cash-payments',
     pageName: 'Cash Payments',
     allowedIf: allowedIf.OFFICER_OR_ADMIN,
+    redirect: '/',
+    inAdminNavbar: true
+  },
+  {
+    Component: DoorCodesPage,
+    path: '/door-codes',
+    pageName: 'Door Codes',
+    allowedIf: allowedIf.ADMIN,
     redirect: '/',
     inAdminNavbar: true
   },

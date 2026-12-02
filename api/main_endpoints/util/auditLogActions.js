@@ -16,6 +16,7 @@ const AuditLogActions = {
   ADD_CARD: 'ADD_CARD',
   DELETE_CARD: 'DELETE_CARD',
   EDIT_CARD: 'EDIT_CARD',
+  ASSIGN_DOOR_CODE: 'ASSIGN_DOOR_CODE',
 };
 
 module.exports = AuditLogActions;

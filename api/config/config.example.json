@@ -35,7 +35,8 @@
   "membershipPayment": {
     "API_KEY": "GO_AWAY_LOL",
     "DCD_ENABLED": false,
-    "DCD_URL": "NOT_SET"
+    "DCD_URL": "NOT_SET",
+    "DCD_API_KEY": "NOT_SET"
   },
   "secretKey": "super duper secret key",
   "SCEvents": {
